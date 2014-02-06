@@ -1,0 +1,4 @@
+为overflow属性专门写一页是因为有特别注意的地方。
+
+经测试，即使元素的overflow属性为hidden，它超出自己矩形(或自定区域)范围的部分和超出范围的子节点仍然会响应本来会响应的事件。
+原因是本overflow方法使用clip来把超出部分裁剪掉，而isPointInPath方法还是会计算clip之前的部分(egg pain..)
